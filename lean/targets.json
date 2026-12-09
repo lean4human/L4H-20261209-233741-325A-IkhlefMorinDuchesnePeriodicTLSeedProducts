@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-233741-325A-IkhlefMorinDuchesnePeriodicTLSeedProducts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $q,x,w\\in\\mathbb C^\\times$, with $q$ not a root of unity, and let $\\varepsilon\\in\\{1,-1\\}$. For each integer $N\\ge 0$, define the product\n$$\nP_N(q,x,w,\\varepsilon)=(wx)^{-N}\n\\prod_{j=0}^{N-1}\n(xq^{-N+1+2j}+\\varepsilon w)(\\varepsilon q^{-N+1+2j}+xw),\n$$\nwith the empty product equal to $1$. The two conjectures assert the following for all integer indices in the stated ranges.\n$$\n\\begin{aligned}\nX_m^{(p)}(w,x,\\varepsilon q^m)&=P_{m-p}(q,x,w,\\varepsilon)\n&& (1\\le p\\le m,\\ \\text{C.1}),\\\\\n\\sigma_{0,m}^{(0)}(w,x,\\varepsilon q^m)&=P_m(q,x,w,\\varepsilon)\n&& (m\\ge 0,\\ \\text{C.2}).\n\\end{aligned}\n$$\nEach evaluation uses the single value $y=\\varepsilon q^m$ throughout its recurrence.",
+          "title": "Ikhlef–Morin-Duchesne Conjectures C.1 and C.2 on periodic Temperley–Lieb seed states",
+          "value": "The factorized evaluations determine the zeros of the specialized seed values used to analyze the decompositions of W × R and W × Q in §4."
+        },
+        "zh": {
+          "statement": "设 $q,x,w\\in\\mathbb C^\\times$，其中 $q$ 不是单位根，并取 $\\varepsilon\\in\\{1,-1\\}$。对每个整数 $N\\ge 0$，定义乘积\n$$\nP_N(q,x,w,\\varepsilon)=(wx)^{-N}\n\\prod_{j=0}^{N-1}\n(xq^{-N+1+2j}+\\varepsilon w)(\\varepsilon q^{-N+1+2j}+xw),\n$$\n其中空乘积为 $1$。两条猜想断言，对所示范围内的每组整数指标均有\n$$\n\\begin{aligned}\nX_m^{(p)}(w,x,\\varepsilon q^m)&=P_{m-p}(q,x,w,\\varepsilon)\n&& (1\\le p\\le m,\\ \\text{C.1}),\\\\\n\\sigma_{0,m}^{(0)}(w,x,\\varepsilon q^m)&=P_m(q,x,w,\\varepsilon)\n&& (m\\ge 0,\\ \\text{C.2}).\n\\end{aligned}\n$$\n每次求值的整个递推过程都使用同一个 $y=\\varepsilon q^m$。",
+          "title": "Ikhlef–Morin-Duchesne 猜想 C.1 与 C.2：周期 Temperley–Lieb 种子态的乘积公式",
+          "value": "乘积公式确定特殊化种子值的零点。原文 §4 用这些零点分析 W × R 与 W × Q 的分解。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yacine Ikhlef",
+          "Alexi Morin-Duchesne"
+        ],
+        "locator": "Appendix C, Conjecture C.1, equation (C.5), p. 62, with Proposition C.1 and equations (C.3)–(C.4) on p. 61. Conjecture C.2, equation (C.26), and Proposition C.2, equations (C.24)–(C.25), on p. 65.",
+        "path": "README.md",
+        "prior_credit": "Ikhlef and Morin-Duchesne give the recurrences and report computer checks for m = p through p + 7 in C.1 and m = 0 through 7 in C.2. TrureTuring’s fixed Lean declaration proves both formulas for every admissible index and parameter.",
+        "revision": "7441da8ec05ae9e0b62f84d5ae5e07caa8e2a630",
+        "sha256": "ad0f8aa2d8ccffc07a3d3470b22c8e11d50fa589684b593c8f48843a8b4b8f2e"
+      },
+      "state": "preparing",
+      "target_digest": "75910f8df1a31d820b60ccd0a0d40bcf5c2b6a940d12bbc351d680c7a461b98b"
+    }
+  }
 }
