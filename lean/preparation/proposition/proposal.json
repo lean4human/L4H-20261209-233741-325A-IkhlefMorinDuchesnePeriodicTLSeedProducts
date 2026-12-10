@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $q,x,w\\in\\mathbb C^\\times$, with $q$ not a root of unity, and let $\\varepsilon\\in\\{1,-1\\}$.",
+      "id": "domain",
+      "lean_fragment": "∀ q x w ε : ℂ, q ≠ 0 → x ≠ 0 → w ≠ 0 → (∀ n : ℕ, 1 ≤ n → q ^ n ≠ 1) → (ε = 1 ∨ ε = -1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n[k]=\\frac{q^k-q^{-k}}{q-q^{-1}},\\qquad\n\\{k\\}=q^k+q^{-k},\\qquad \\alpha_z=z+z^{-1}.\n$$",
+      "id": "notations",
+      "lean_fragment": "noncomputable def imdQInteger (q : ℂ) (k : ℤ) : ℂ := (q ^ k - q ^ (-k)) / (q - q⁻¹)\n\n/-- `{k} = q^k + q^{-k}`. -/\nnoncomputable def imdQSum (q : ℂ) (k : ℤ) : ℂ := q ^ k + q ^ (-k)\n\n/-- `α_z = z + z^{-1}`. -/\nnoncomputable def imdAlpha (z : ℂ) : ℂ := z + z⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nP_N(q,x,w,\\varepsilon)=(wx)^{-N}\n\\prod_{j=0}^{N-1}\n(xq^{-N+1+2j}+\\varepsilon w)(\\varepsilon q^{-N+1+2j}+xw),\n$$",
+      "id": "product",
+      "lean_fragment": "noncomputable def imdSeedProduct (q x w ε : ℂ) (N : ℕ) : ℂ :=\n  (w * x) ^ (-(N : ℤ)) * ∏ j ∈ Finset.range N,\n    (x * q ^ (-(N : ℤ) + 1 + 2 * j) + ε * w) * (ε * q ^ (-(N : ℤ) + 1 + 2 * j) + x * w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nX_p^{(p)}&=1,\\qquad X_{p+1}^{(p)}=\\alpha_x+\\frac{\\alpha_y\\alpha_w}{\\{p+1\\}},\\\\\nX_{k+1}^{(p)}&=\n\\left(\\alpha_x+\\frac{\\{p\\}\\alpha_y\\alpha_w}{\\{k\\}\\{k+1\\}}\\right)X_k^{(p)}\\\\\n&\\quad+\n\\frac{(\\{p\\}^2-\\{k\\}^2)(\\alpha_y^2-\\{k\\}^2)(\\alpha_w^2-\\{k\\}^2)}\n{(q-q^{-1})^2[2k-1][2k+1]\\{k\\}^2}\\,X_{k-1}^{(p)}\n\\qquad(k\\ge p+1).\n\\end{aligned}\n$$",
+      "id": "recurrence-x",
+      "lean_fragment": "noncomputable def imdSeedX (q x y w : ℂ) (p : ℕ) : ℕ → ℂ\n  | 0 => 1\n  | 1 => imdAlpha x + imdAlpha y * imdAlpha w / imdQSum q (p + 1)\n  | n + 2 =>\n    let k : ℤ := p + n + 1\n    (imdAlpha x + imdAlpha (q ^ p) * imdAlpha y * imdAlpha w / (imdQSum q k * imdQSum q (k + 1))) * imdSeedX q x y w p (n + 1) +\n      (imdAlpha (q ^ p) ^ 2 - imdQSum q k ^ 2) * (imdAlpha y ^ 2 - imdQSum q k ^ 2) * (imdAlpha w ^ 2 - imdQSum q k ^ 2) /\n        ((q - q⁻¹) ^ 2 * imdQInteger q (2 * k - 1) * imdQInteger q (2 * k + 1) * imdQSum q k ^ 2) * imdSeedX q x y w p n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n\\sigma_0&=1,\\qquad \\sigma_1=\\alpha_x+\\frac{\\alpha_y\\alpha_w}{\\{1\\}},\\\\\n\\sigma_{k+1}&=\n\\left(\\alpha_x+\\frac{2\\alpha_y\\alpha_w}{\\{k\\}\\{k+1\\}}\\right)\\sigma_k\\\\\n&\\quad-\n\\frac{[k]^2(\\alpha_y^2-\\{k\\}^2)(\\alpha_w^2-\\{k\\}^2)}\n{[2k+1][2k-1]\\{k\\}^2}\\,\\sigma_{k-1}\\qquad(k\\ge 1).\n\\end{aligned}\n$$",
+      "id": "recurrence-sigma",
+      "lean_fragment": "noncomputable def imdSeedSigma (q x y w : ℂ) : ℕ → ℂ\n  | 0 => 1\n  | 1 => imdAlpha x + imdAlpha y * imdAlpha w / imdQSum q 1\n  | n + 2 =>\n    let k : ℤ := n + 1\n    (imdAlpha x + 2 * imdAlpha y * imdAlpha w / (imdQSum q k * imdQSum q (k + 1))) * imdSeedSigma q x y w (n + 1) -\n      imdQInteger q k ^ 2 * (imdAlpha y ^ 2 - imdQSum q k ^ 2) * (imdAlpha w ^ 2 - imdQSum q k ^ 2) /\n        (imdQInteger q (2 * k + 1) * imdQInteger q (2 * k - 1) * imdQSum q k ^ 2) * imdSeedSigma q x y w n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "X_m^{(p)}(w,x,\\varepsilon q^m)&=P_{m-p}(q,x,w,\\varepsilon)\n&& (1\\le p\\le m,\\ \\text{C.1}),\\\\",
+      "id": "conjecture-c1",
+      "lean_fragment": "(∀ p m : ℕ, 1 ≤ p → p ≤ m → imdSeedX q x (ε * q ^ m) w p (m - p) = imdSeedProduct q x w ε (m - p)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sigma_{0,m}^{(0)}(w,x,\\varepsilon q^m)&=P_m(q,x,w,\\varepsilon)\n&& (m\\ge 0,\\ \\text{C.2}).",
+      "id": "conjecture-c2",
+      "lean_fragment": "(∀ m : ℕ, imdSeedSigma q x (ε * q ^ m) w m = imdSeedProduct q x w ε m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each evaluation uses the single value $y=\\varepsilon q^m$ throughout its recurrence.",
+      "id": "fixed-specialization",
+      "lean_fragment": "(∀ p m : ℕ, 1 ≤ p → p ≤ m → imdSeedX q x (ε * q ^ m) w p (m - p) = imdSeedProduct q x w ε (m - p)) ∧\n    (∀ m : ℕ, imdSeedSigma q x (ε * q ^ m) w m = imdSeedProduct q x w ε m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7441da8ec05ae9e0b62f84d5ae5e07caa8e2a630",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states both complete scalar product evaluations as a conjunction, defining their recurrences and preserving the non-root-of-unity domain, both signs and all terminal indices.",
+      "credit": "Yacine Ikhlef and Alexi Morin-Duchesne formulate C.1 and C.2 in Appendix C of arXiv:2312.14837v2. They prove the recurrences and report finite computer checks. The pinned TrureTuring result at b253d330cf4d798996da941c53ba792e34f46e40 proves both scalar identities.",
+      "motivation": "The specialized seed values determine the vanishing conditions used in the analysis of the decompositions of W × R and W × Q in Section 4 of the paper.",
+      "statement": "Let $q,x,w\\in\\mathbb C^\\times$, with $q$ not a root of unity, and let $\\varepsilon\\in\\{1,-1\\}$. For each integer $N\\ge 0$, define the product\n$$\nP_N(q,x,w,\\varepsilon)=(wx)^{-N}\n\\prod_{j=0}^{N-1}\n(xq^{-N+1+2j}+\\varepsilon w)(\\varepsilon q^{-N+1+2j}+xw),\n$$\nwith the empty product equal to $1$. The two conjectures assert the following for all integer indices in the stated ranges.\n$$\n\\begin{aligned}\nX_m^{(p)}(w,x,\\varepsilon q^m)&=P_{m-p}(q,x,w,\\varepsilon)\n&& (1\\le p\\le m,\\ \\text{C.1}),\\\\\n\\sigma_{0,m}^{(0)}(w,x,\\varepsilon q^m)&=P_m(q,x,w,\\varepsilon)\n&& (m\\ge 0,\\ \\text{C.2}).\n\\end{aligned}\n$$\nEach evaluation uses the single value $y=\\varepsilon q^m$ throughout its recurrence.",
+      "title": "Ikhlef–Morin-Duchesne Conjectures C.1 and C.2 on periodic Temperley–Lieb seed states"
+    },
+    "zh": {
+      "contribution": "冻结目标把两条标量乘积求值公式写作合取，完整定义递推式，纳入非单位根的参数域、两种符号和全部允许的终端指标。",
+      "credit": "Yacine Ikhlef 与 Alexi Morin-Duchesne 在 arXiv:2312.14837v2 附录 C 提出猜想 C.1 和 C.2，证明递推式并报告有限计算检验。TrureTuring 固定提交 b253d330cf4d798996da941c53ba792e34f46e40 中的 result 给出两条标量恒等式的形式化证明。",
+      "motivation": "原文第 4 节分析 W × R 与 W × Q 的融合分解时，需要确定特殊化种子态标量的零点。",
+      "statement": "设 $q,x,w\\in\\mathbb C^\\times$，其中 $q$ 不是单位根，并取 $\\varepsilon\\in\\{1,-1\\}$。对每个整数 $N\\ge 0$，定义乘积\n$$\nP_N(q,x,w,\\varepsilon)=(wx)^{-N}\n\\prod_{j=0}^{N-1}\n(xq^{-N+1+2j}+\\varepsilon w)(\\varepsilon q^{-N+1+2j}+xw),\n$$\n其中空乘积为 $1$。两条猜想断言，对所示范围内的每组整数指标均有\n$$\n\\begin{aligned}\nX_m^{(p)}(w,x,\\varepsilon q^m)&=P_{m-p}(q,x,w,\\varepsilon)\n&& (1\\le p\\le m,\\ \\text{C.1}),\\\\\n\\sigma_{0,m}^{(0)}(w,x,\\varepsilon q^m)&=P_m(q,x,w,\\varepsilon)\n&& (m\\ge 0,\\ \\text{C.2}).\n\\end{aligned}\n$$\n每次求值的整个递推过程都使用同一个 $y=\\varepsilon q^m$。",
+      "title": "Ikhlef–Morin-Duchesne 猜想 C.1 与 C.2：周期 Temperley–Lieb 种子态的乘积公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-233741-325A-IkhlefMorinDuchesnePeriodicTLSeedProducts",
+  "review_scope": {
+    "boundary_cases": "At m=p in C.1 and m=0 in C.2 the empty products equal one. The next indices use the prescribed second initial values, and every later index is determined by the corresponding recurrence.",
+    "correspondence": {
+      "conclusion": "Both scalar product equalities hold for every admissible index. The target is the conjunction of these two statements under the shared parameter premises.",
+      "correspondence": "Use omega=w, alpha_p=alpha(q^p), n=m−p and 2r=−N+1+2j. These changes of variables convert the paper’s two recurrences and products directly into the frozen formulas and Lean definitions.",
+      "definitions": "The three scalar notations, both pairs of initial values, every recurrence coefficient, the offset of X and the symmetric finite product are explicitly given by the frozen definitions.",
+      "hypotheses": "The target quantifies nonzero complex q,x,w with no positive natural power of q equal to one, both signs epsilon=±1, p≥1 and m≥p for C.1, and m≥0 for C.2.",
+      "reviewer": "site-review-AkN1xIsLu4uo6G9ANRD_Tt1lb71b6af-fo18roJ-TP8",
+      "scope": "The scalar evaluations of Appendix C form the complete formal target and correspond to the scalar k=0 evaluations in Conjecture 4.2. Positive-k diagram identities and broader fusion questions remain separate research obligations.",
+      "source_statement": "Appendix C, Proposition C.1 (C.3)–(C.4) p. 61, Conjecture C.1 (C.5) p. 62, Proposition C.2 (C.24)–(C.25) and Conjecture C.2 (C.26) p. 65, arXiv:2312.14837v2."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines the scalar notation, two recurrences and finite product. The fixed upstream claim is identical after renaming the seven declared symbols, with result cited for subsequent proof CI.",
+    "domains": "Natural indices express the nonnegative integer ranges, integer casts permit signed exponents, and the nonzero complex twist domain applies throughout. The root guard is equivalent to the exclusion of roots of unity.",
+    "nonvacuity": "For q=2 and any nonzero x,w, both signs are admissible and all required indices are available. Vanishing positive-index quantum denominators would force a positive power of q to equal one.",
+    "preparer": "site-publication-7441da8ec05ae9e0b62f84d5ae5e07caa8e2a630",
+    "reviewer": "site-review-AkN1xIsLu4uo6G9ANRD_Tt1lb71b6af-fo18roJ-TP8",
+    "source_sha256": "ad0f8aa2d8ccffc07a3d3470b22c8e11d50fa589684b593c8f48843a8b4b8f2e",
+    "target_digest": "75910f8df1a31d820b60ccd0a0d40bcf5c2b6a940d12bbc351d680c7a461b98b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yacine Ikhlef",
+      "Alexi Morin-Duchesne"
+    ],
+    "locator": "Appendix C, Conjecture C.1, equation (C.5), p. 62, with Proposition C.1 and equations (C.3)–(C.4) on p. 61. Conjecture C.2, equation (C.26), and Proposition C.2, equations (C.24)–(C.25), on p. 65.",
+    "path": "README.md",
+    "prior_credit": "Ikhlef and Morin-Duchesne give the recurrences and report computer checks for m = p through p + 7 in C.1 and m = 0 through 7 in C.2. TrureTuring’s fixed Lean declaration proves both formulas for every admissible index and parameter.",
+    "revision": "7441da8ec05ae9e0b62f84d5ae5e07caa8e2a630",
+    "sha256": "ad0f8aa2d8ccffc07a3d3470b22c8e11d50fa589684b593c8f48843a8b4b8f2e"
+  },
+  "source_digest": "ad0f8aa2d8ccffc07a3d3470b22c8e11d50fa589684b593c8f48843a8b4b8f2e",
+  "sources": {
+    "README.md": {
+      "sha256": "ad0f8aa2d8ccffc07a3d3470b22c8e11d50fa589684b593c8f48843a8b4b8f2e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- `[k] = (q^k - q^{-k}) / (q - q^{-1})`. -/\nnoncomputable def imdQInteger (q : ℂ) (k : ℤ) : ℂ := (q ^ k - q ^ (-k)) / (q - q⁻¹)\n\n/-- `{k} = q^k + q^{-k}`. -/\nnoncomputable def imdQSum (q : ℂ) (k : ℤ) : ℂ := q ^ k + q ^ (-k)\n\n/-- `α_z = z + z^{-1}`. -/\nnoncomputable def imdAlpha (z : ℂ) : ℂ := z + z⁻¹\n\n/-- Proposition C.1, (C.3)–(C.4): `X^{(p)}_{p+n}(ω, x, y)` for `n = 0, 1, 2, …`. -/\nnoncomputable def imdSeedX (q x y w : ℂ) (p : ℕ) : ℕ → ℂ\n  | 0 => 1\n  | 1 => imdAlpha x + imdAlpha y * imdAlpha w / imdQSum q (p + 1)\n  | n + 2 =>\n    let k : ℤ := p + n + 1\n    (imdAlpha x + imdAlpha (q ^ p) * imdAlpha y * imdAlpha w / (imdQSum q k * imdQSum q (k + 1))) * imdSeedX q x y w p (n + 1) +\n      (imdAlpha (q ^ p) ^ 2 - imdQSum q k ^ 2) * (imdAlpha y ^ 2 - imdQSum q k ^ 2) * (imdAlpha w ^ 2 - imdQSum q k ^ 2) /\n        ((q - q⁻¹) ^ 2 * imdQInteger q (2 * k - 1) * imdQInteger q (2 * k + 1) * imdQSum q k ^ 2) * imdSeedX q x y w p n\n\n/-- Proposition C.2, (C.24)–(C.25): `σ^{(0)}_{0,n}(w, x, y)`. -/\nnoncomputable def imdSeedSigma (q x y w : ℂ) : ℕ → ℂ\n  | 0 => 1\n  | 1 => imdAlpha x + imdAlpha y * imdAlpha w / imdQSum q 1\n  | n + 2 =>\n    let k : ℤ := n + 1\n    (imdAlpha x + 2 * imdAlpha y * imdAlpha w / (imdQSum q k * imdQSum q (k + 1))) * imdSeedSigma q x y w (n + 1) -\n      imdQInteger q k ^ 2 * (imdAlpha y ^ 2 - imdQSum q k ^ 2) * (imdAlpha w ^ 2 - imdQSum q k ^ 2) /\n        (imdQInteger q (2 * k + 1) * imdQInteger q (2 * k - 1) * imdQSum q k ^ 2) * imdSeedSigma q x y w n\n\n/-- `(ωx)^{p-m} ∏_{r=-(m-p-1)/2}^{(m-p-1)/2} (x q^{2r} + εω)(ε q^{2r} + xω)`, with `2r = -N+1+2j`,\n`N = m - p`. -/\nnoncomputable def imdSeedProduct (q x w ε : ℂ) (N : ℕ) : ℂ :=\n  (w * x) ^ (-(N : ℤ)) * ∏ j ∈ Finset.range N,\n    (x * q ^ (-(N : ℤ) + 1 + 2 * j) + ε * w) * (ε * q ^ (-(N : ℤ) + 1 + 2 * j) + x * w)\n\n/-- Conjectures C.1 and C.2 (Ikhlef–Morin-Duchesne): for `q, x, ω ∈ ℂˣ` with `q` not a root of\nunity and `ε = ±1`, `X^{(p)}_m(ω, x, εq^m) = (ωx)^{p-m} ∏ (x q^{2r} + εω)(ε q^{2r} + xω)` for\n`1 ≤ p ≤ m` (C.5), and `σ^{(0)}_{0,m}(w, x, εq^m) = (wx)^{-m} ∏ (x q^{2r} + εw)(ε q^{2r} + xw)`\nfor `m ≥ 0` (C.26). -/\ndef wishpool_target_prop : Prop :=\n  ∀ q x w ε : ℂ, q ≠ 0 → x ≠ 0 → w ≠ 0 → (∀ n : ℕ, 1 ≤ n → q ^ n ≠ 1) → (ε = 1 ∨ ε = -1) →\n    (∀ p m : ℕ, 1 ≤ p → p ≤ m → imdSeedX q x (ε * q ^ m) w p (m - p) = imdSeedProduct q x w ε (m - p)) ∧\n    (∀ m : ℕ, imdSeedSigma q x (ε * q ^ m) w m = imdSeedProduct q x w ε m)\n",
+    "state": "preparing",
+    "target_digest": "75910f8df1a31d820b60ccd0a0d40bcf5c2b6a940d12bbc351d680c7a461b98b"
+  },
+  "target_id": "proposition"
+}
