@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guard excludes q=1, q=−1 and every other root of unity. Both signs and all nonzero twists remain allowed.",
+      "clause": "domain",
+      "conclusion": "The common implication precedes a conjunction of two universal equalities, preserving both conjectures on the shared domain.",
+      "definitions": "The explicit nonzero guards represent membership in the nonzero complex field. The sign condition is a two-way equality disjunction.",
+      "dependencies": "Nonzero arguments permit inverse expressions. The root guard keeps the quantum denominators nonzero at all relevant positive indices.",
+      "hypotheses": "Equation (2.6) and its next sentence exclude zero q and roots of unity. Section 3.2 gives nonzero complex twists and (1.4) gives both signs.",
+      "nonvacuity": "For q=2 and x=w=1, both choices of epsilon satisfy all common hypotheses since no positive power of 2 equals 1.",
+      "quantifiers": "All four parameters q,x,w,epsilon are complex and universally quantified. The root condition quantifies all positive natural exponents.",
+      "scope_and_credit": "Appendix C takes place in the paper’s non-root-of-unity setting. Original credit belongs to Ikhlef and Morin-Duchesne.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 the quantum integer is zero and the curly sum is two. Denominator indices in the recurrences are positive.",
+      "clause": "notations",
+      "conclusion": "These three definitions supply the precise scalar coefficients in the two source recurrences and terminal evaluations.",
+      "definitions": "imdQInteger represents (q^k−q^(−k))/(q−q⁻¹), imdQSum represents q^k+q^(−k), and imdAlpha represents z+z⁻¹.",
+      "dependencies": "For positive k, a zero curly sum implies q^(4k)=1 and a zero quantum integer implies q^(2k)=1, both excluded by the root guard.",
+      "hypotheses": "The quantum integer appears in (2.14). Appendix C defines the other scalar expressions around (C.3) and (C.24).",
+      "nonvacuity": "For q=2 and z=1 the three expressions have well-defined values for every integer k. The root guard excludes q−q⁻¹=0.",
+      "quantifiers": "The quantum integer and curly sum are defined for integer k, and alpha for complex z.",
+      "scope_and_credit": "The notation matches the paper’s Eq. (2.14) and Appendix C with alpha indexed by its scalar.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N=0 the finite range is empty and the prefactor is a zeroth power, giving 1. At N=1 the only q exponent is zero.",
+      "clause": "product",
+      "conclusion": "The two factors xq^(2r)+epsilon w and epsilon q^(2r)+xw and prefactor (wx)^(−N) agree with the Lean product.",
+      "definitions": "Set r=−(N−1)/2+j in the source product with unit step. Its exponents 2r become −N+1+2j, including odd exponents.",
+      "dependencies": "Finset.range contains N terms and explicit integer casts give signed exponents before negation and addition.",
+      "hypotheses": "The nonzero x,w and q conditions give meaning to the signed powers of wx and q used in these finite products.",
+      "nonvacuity": "Every N is realized by m=N+1,p=1 in C.1 or by m=N in C.2. The factors may vanish without restricting admissible inputs.",
+      "quantifiers": "For each natural N, the product includes each j from zero to N−1 once, with the common complex parameters fixed.",
+      "scope_and_credit": "The product is the common scalar expression of (C.5) and (C.26), using w for omega in C.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At offset zero X equals 1, and at offset one it equals alpha_x plus alpha_y alpha_w divided by the curly sum at p+1.",
+      "clause": "recurrence-x",
+      "conclusion": "The next value equals the diagonal coefficient times X at k plus the product of three differences of squares over the full quantum denominator times X at k−1.",
+      "definitions": "The first two branches give (C.4). The n+2 branch sets k=p+n+1 and imdAlpha(q^p) equals the curly sum at p.",
+      "dependencies": "The qInteger, qSum and alpha definitions supply all factors. All denominator indices k,k+1,2k−1,2k+1 are positive.",
+      "hypotheses": "The recurrence starts at k≥p+1. All parameters q,x,y,w are fixed, and the specialized y is nonzero.",
+      "nonvacuity": "The admissible family q=2 gives nonzero denominators for every positive p and every step of the recurrence.",
+      "quantifiers": "Fix positive p and vary k≥p. The natural argument n of imdSeedX encodes the offset k−p.",
+      "scope_and_credit": "Proposition C.1 (C.2)–(C.4) proves the scalar recurrence. Conjecture C.1 concerns the resulting specialized scalar value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero index has value 1, index one has the second prescribed initial value, and recursion first computes index two.",
+      "clause": "recurrence-sigma",
+      "conclusion": "The next sigma equals the diagonal coefficient times the current value minus the preceding value times the squared quantum integer and two squared differences over the denominator.",
+      "definitions": "The first two branches implement (C.25). The recurrence includes coefficient 2 and a squared quantum integer in its second coefficient.",
+      "dependencies": "The same imdQInteger, imdQSum and imdAlpha definitions express all coefficients. The recursion explicitly subtracts the second term.",
+      "hypotheses": "The parameters stay fixed, with the non-root guard excluding every positive-index quantum pole of (C.24).",
+      "nonvacuity": "For q=2, all required denominators are nonzero for every step and the recurrence admits values for nonzero x,y,w.",
+      "quantifiers": "The sequence ranges over natural k≥0, with branch n+2 computing the value at k+1 for k=n+1.",
+      "scope_and_credit": "Proposition C.2 establishes (C.24)–(C.25) for the constant depth-zero seed. Conjecture C.2 evaluates this sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=p, the offset is zero and both sides equal 1. At m=p+1 the second initial condition applies. Subtraction is exact since p≤m.",
+      "clause": "conjecture-c1",
+      "conclusion": "The first conjunct is the C.5 equality between the specialized X and the full product. Its prefactor exponent p−m is −(m−p).",
+      "definitions": "The fixed-depth X_m is imdSeedX at offset m−p, and the finite product has N=m−p terms.",
+      "dependencies": "Proposition C.1 supplies the complete recurrence, and C.5 supplies the conjectured factorization. Every denominator is regular in the given domain.",
+      "hypotheses": "The shared nonzero guards, root exclusion and epsilon=±1 apply, with terminal y=epsilon q^m.",
+      "nonvacuity": "For q=2 and p=m=1 all premises hold with nonzero x,w and either sign. Arbitrarily large m are covered as well.",
+      "quantifiers": "Every natural p,m with 1≤p≤m is quantified under the common complex domain and both signs.",
+      "scope_and_credit": "Ikhlef and Morin-Duchesne state C.1 at p. 62 and report finite checks from m=p through p+7. The frozen target requires all admissible indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 the initial sigma is 1 and the product empty. At m=1 the second initial condition and a single pair of factors apply.",
+      "clause": "conjecture-c2",
+      "conclusion": "The second conjunct equates the specialized sigma to the complete C.26 product, including prefactor (wx)^(−m).",
+      "definitions": "The left side represents the depth-zero constant sigma, with the product on the right having exactly m factors.",
+      "dependencies": "The independently stated Proposition C.2 determines the recurrence. The shared product and common domain encode the entire conjecture.",
+      "hypotheses": "The common nonzero guards, root exclusion and both sign choices apply, with y fixed to epsilon q^m.",
+      "nonvacuity": "The example q=2 gives an admissible parameter family for every m including zero and either sign.",
+      "quantifiers": "Every natural m≥0 is quantified with q,x,w,epsilon governed by the shared premises.",
+      "scope_and_credit": "C.2 is on p. 65, and finite checks from m=0 through 7 are reported. The second conjunct requires the universal evaluation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m=0 in C.2, y=epsilon and the constant branch applies. At m=p in C.1 the offset-zero branch applies.",
+      "clause": "fixed-specialization",
+      "conclusion": "Each equality evaluates the fixed-parameter recurrence at its selected terminal index, matching the specialization in C.5 or C.26.",
+      "definitions": "The terminal y=epsilon q^m is the third argument of both seed functions and is passed unchanged to recursive calls.",
+      "dependencies": "The text before Proposition C.1 explicitly fixes depth p and varies the index. Both conjectures prescribe the terminal specialization of the resulting sequence.",
+      "hypotheses": "Nonzero q and either sign imply nonzero y for every terminal natural m, as required by the source twist domain.",
+      "nonvacuity": "For q=2 both choices of epsilon give nonzero y for all natural terminal indices, allowing every recursion step.",
+      "quantifiers": "For every admissible terminal m, y is selected once before evaluating the sequence at that terminal index.",
+      "scope_and_credit": "Appendix C establishes the recurrences and conjectures their terminal evaluations, with the scalar target preserving that interpretation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1426ba13ea71521000512d706a58c02e5b088cb28e8161d383c17fcab6e08de3",
+  "repository": "lean4human/L4H-20261209-233741-325A-IkhlefMorinDuchesnePeriodicTLSeedProducts",
+  "reviewer_operation": "site-review-AkN1xIsLu4uo6G9ANRD_Tt1lb71b6af-fo18roJ-TP8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Independently checked the fixed paper Appendix C obligations and the domain assumptions on pp. 5, 9, 11 and 18. Equations (C.3)–(C.5) and (C.24)–(C.26) supply both pairs of initial values, both complete recurrences and both unbounded scalar equalities. The displayed English and Chinese formulas match the accepted JSON content and the frozen manuscript. The signed reindexing of the source product, fixed terminal twist and zero-length cases account for every index range. Every anchored Lean fragment expresses its corresponding source clause. The paper proves the recurrences and reports finite computer checks for the conjectured evaluations. Original credit and scalar scope are preserved, with the fixed upstream declaration cited as subsequent proof evidence.",
+  "source_digest": "ad0f8aa2d8ccffc07a3d3470b22c8e11d50fa589684b593c8f48843a8b4b8f2e",
+  "target_id": "proposition"
+}
