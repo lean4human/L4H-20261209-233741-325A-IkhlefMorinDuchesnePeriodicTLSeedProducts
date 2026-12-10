@@ -24,6 +24,30 @@
           "value": "乘积公式确定特殊化种子值的零点。原文 §4 用这些零点分析 W × R 与 W × Q 的分解。"
         }
       },
+      "review": {
+        "boundary_cases": "At m=p in C.1 and m=0 in C.2 the empty products equal one. The next indices use the prescribed second initial values, and every later index is determined by the corresponding recurrence.",
+        "correspondence": {
+          "conclusion": "Both scalar product equalities hold for every admissible index. The target is the conjunction of these two statements under the shared parameter premises.",
+          "correspondence": "Use omega=w, alpha_p=alpha(q^p), n=m−p and 2r=−N+1+2j. These changes of variables convert the paper’s two recurrences and products directly into the frozen formulas and Lean definitions.",
+          "definitions": "The three scalar notations, both pairs of initial values, every recurrence coefficient, the offset of X and the symmetric finite product are explicitly given by the frozen definitions.",
+          "hypotheses": "The target quantifies nonzero complex q,x,w with no positive natural power of q equal to one, both signs epsilon=±1, p≥1 and m≥p for C.1, and m≥0 for C.2.",
+          "reviewer": "site-review-AkN1xIsLu4uo6G9ANRD_Tt1lb71b6af-fo18roJ-TP8",
+          "scope": "The scalar evaluations of Appendix C form the complete formal target and correspond to the scalar k=0 evaluations in Conjecture 4.2. Positive-k diagram identities and broader fusion questions remain separate research obligations.",
+          "source_statement": "Appendix C, Proposition C.1 (C.3)–(C.4) p. 61, Conjecture C.1 (C.5) p. 62, Proposition C.2 (C.24)–(C.25) and Conjecture C.2 (C.26) p. 65, arXiv:2312.14837v2."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines the scalar notation, two recurrences and finite product. The fixed upstream claim is identical after renaming the seven declared symbols, with result cited for subsequent proof CI.",
+        "domains": "Natural indices express the nonnegative integer ranges, integer casts permit signed exponents, and the nonzero complex twist domain applies throughout. The root guard is equivalent to the exclusion of roots of unity.",
+        "evidence": {
+          "audit_sha256": "f0e09e6eed943761e135ba9d206209ec880351945f3e65b89d0814e81015a514",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1426ba13ea71521000512d706a58c02e5b088cb28e8161d383c17fcab6e08de3"
+        },
+        "nonvacuity": "For q=2 and any nonzero x,w, both signs are admissible and all required indices are available. Vanishing positive-index quantum denominators would force a positive power of q to equal one.",
+        "preparer": "site-publication-7441da8ec05ae9e0b62f84d5ae5e07caa8e2a630",
+        "reviewer": "site-review-AkN1xIsLu4uo6G9ANRD_Tt1lb71b6af-fo18roJ-TP8",
+        "source_sha256": "ad0f8aa2d8ccffc07a3d3470b22c8e11d50fa589684b593c8f48843a8b4b8f2e",
+        "target_digest": "75910f8df1a31d820b60ccd0a0d40bcf5c2b6a940d12bbc351d680c7a461b98b"
+      },
       "source": {
         "authors": [
           "Yacine Ikhlef",
@@ -35,7 +59,7 @@
         "revision": "7441da8ec05ae9e0b62f84d5ae5e07caa8e2a630",
         "sha256": "ad0f8aa2d8ccffc07a3d3470b22c8e11d50fa589684b593c8f48843a8b4b8f2e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "75910f8df1a31d820b60ccd0a0d40bcf5c2b6a940d12bbc351d680c7a461b98b"
     }
   }
